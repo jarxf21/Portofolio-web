@@ -58,7 +58,7 @@ export default function Landing({ projects }: LandingProps) {
             {/* Navigation */}
             <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
                 <div className="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center">
-                    <div className="font-bold text-xl tracking-tight text-slate-900">Portfolio.</div>
+                    <div className="font-bold text-2xl tracking-tight text-slate-900" style={{ fontFamily: '"Playfair Display", serif' }}>FAJAR</div>
                     <div className="flex gap-6 text-sm font-medium text-slate-600">
                         <a href="#about" className="hover:text-slate-900 transition-colors">About</a>
                         <a href="#skills" className="hover:text-slate-900 transition-colors">Skills</a>
@@ -322,20 +322,78 @@ export default function Landing({ projects }: LandingProps) {
             </section>
 
             {/* Contact Section */}
-            <section id="contact" className="py-20 px-6 bg-slate-900 text-white">
-                <div className="max-w-4xl mx-auto text-center">
+            <section id="contact" className="relative py-32 px-6 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white overflow-hidden">
+                {/* Background Pattern */}
+                <div className="absolute inset-0 opacity-10">
+                    <div className="absolute top-0 left-0 w-96 h-96 bg-indigo-500 rounded-full blur-3xl"></div>
+                    <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500 rounded-full blur-3xl"></div>
+                </div>
+
+                <div className="max-w-4xl mx-auto text-center relative z-10">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
                     >
-                        <h2 className="text-3xl font-bold mb-6">Let's work together</h2>
-                        <p className="text-slate-400 mb-10 max-w-xl mx-auto text-lg">
-                            Have a project in mind? I'm currently available for freelance projects and new opportunities.
+                        <div className="inline-block px-4 py-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full mb-6">
+                            <span className="text-indigo-300 text-sm font-medium">Available for Work</span>
+                        </div>
+                        <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
+                            Let's Build Something Amazing Together
+                        </h2>
+                        <p className="text-slate-300 mb-12 max-w-2xl mx-auto text-lg leading-relaxed">
+                            I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
                         </p>
-                        <a href="mailto:hello@example.com" className="inline-block px-10 py-4 bg-white text-slate-900 font-bold rounded-full hover:bg-slate-100 transition-colors">
-                            Get In Touch
-                        </a>
+
+                        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                            <a href="mailto:fajar@example.com" className="group inline-flex items-center gap-2 px-8 py-4 bg-white text-slate-900 font-semibold rounded-full hover:bg-indigo-50 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl">
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                Send Email
+                            </a>
+                            <a href="#" className="inline-flex items-center gap-2 px-8 py-4 bg-white/5 backdrop-blur text-white font-semibold rounded-full border border-white/10 hover:bg-white/10 transition-all duration-300">
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                Download CV
+                            </a>
+                        </div>
+
+                        {/* Contact Info */}
+                        <div className="mt-16 pt-12 border-t border-white/10">
+                            <div className="grid md:grid-cols-3 gap-8">
+                                <div className="flex flex-col items-center">
+                                    <div className="w-12 h-12 bg-indigo-500/10 rounded-full flex items-center justify-center mb-3">
+                                        <svg className="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <h4 className="text-white font-semibold mb-1">Email</h4>
+                                    <p className="text-slate-400 text-sm">fajar@example.com</p>
+                                </div>
+                                <div className="flex flex-col items-center">
+                                    <div className="w-12 h-12 bg-indigo-500/10 rounded-full flex items-center justify-center mb-3">
+                                        <svg className="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                    </div>
+                                    <h4 className="text-white font-semibold mb-1">Location</h4>
+                                    <p className="text-slate-400 text-sm">Indonesia</p>
+                                </div>
+                                <div className="flex flex-col items-center">
+                                    <div className="w-12 h-12 bg-indigo-500/10 rounded-full flex items-center justify-center mb-3">
+                                        <svg className="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <h4 className="text-white font-semibold mb-1">Response Time</h4>
+                                    <p className="text-slate-400 text-sm">Within 24 hours</p>
+                                </div>
+                            </div>
+                        </div>
                     </motion.div>
                 </div>
             </section>
